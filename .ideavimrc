@@ -1,0 +1,125 @@
+"" .ideavimrc - Matt Chapman
+"" Base Settings
+"" ========================================================
+set scrolloff=0
+set relativenumber
+set showmode
+set showcmd
+set smartcase
+set incsearch
+set hlsearch
+set visualbell
+" Use system clipboard
+set clipboard+=unnamed   
+let mapleader = " "
+
+"" Plugin Settings
+"" ========================================================
+set surround
+set highlightedyank
+set sneak
+set nerdtree
+packadd matchit
+
+"" Key mappings
+"" ========================================================
+" Tab navigation
+nmap <A-n> :action NextTab<CR>
+nmap <A-p> :action PreviousTab<CR>
+imap CapsLock <Esc>
+
+" Pane navigation
+nnoremap <A-h> <C-w>h
+nnoremap <A-l> <C-w>l
+nnoremap <A-k> <C-w>k
+nnoremap <A-j> <C-w>j
+
+" Jump between method
+nnoremap [[ :action MethodUp<CR>
+nnoremap ]] :action MethodDown<CR>
+
+" Easy visual indentation
+vnoremap < <gv
+vnoremap > >gv
+
+" Execute macro saved in 'q' register
+nnoremap qj @q
+
+" Popup navigation
+inoremap <C-j> :action PopupMenu-selectNext<CR>
+inoremap <C-k> :action PopupMenu-selectPrev<CR>
+
+"" Leader commands
+"" ========================================================
+
+" Comment lines
+map <leader>c :action CommentByLineComment<CR>
+nmap <leader>xw :action JumpToLastWindow<CR>
+nmap <leader>x :action ActivateProjectToolWindow<CR>
+nmap <leader>xc :action HideActiveWindow<CR>
+
+" Folding
+map <leader>zc :action CollapseAllRegions<CR>
+map <leader>zo :action ExpandAllRegions<CR>
+
+" Window splits
+map <leader>wv :action SplitVertically<CR>
+map <leader>wh :action SplitHorizontally<CR>
+map <leader>wu :action Unsplit<CR>
+map <leader>wm :action MoveEditorToOppositeTabGroup<CR>
+
+" Resize splits with arrow keys
+nnoremap <C-Up> :action StretchSplitToTop<CR>
+nnoremap <C-Down> :action StretchSplitToBottom<CR>
+nnoremap <C-Left> :action StretchSplitToLeft<CR>
+nnoremap <C-Right> :action StretchSplitToRight<CR>
+
+" Tool window management
+map <leader>wt :action ActivateTerminalToolWindow<CR>
+map <leader>wp :action ActivateProjectToolWindow<CR>
+map <leader>wd :action ActivateDebugToolWindow<CR>
+map <leader>wf :action ActivateStructureToolWindow<CR>
+map <leader>wg :action ActivateVersionControlToolWindow<CR>
+map <leader>wa :action HideAllWindows<CR>
+map <leader>ws :action ActivateTODOToolWindow<CR>
+
+" Display options
+map <leader>dd :action ToggleDistractionFreeMode<CR>
+map <leader>dz :action ToggleZenMode<CR>
+map <leader>df :action ToggleFullScreen<CR>
+
+" Actions
+map <leader>am :action ShowIntentionActions<CR>
+map <leader>as :action SearchEverywhere<CR>
+map <leader>rr :action RunAnything<CR>
+map <leader>rt :action Terminal.SendCommand<CR>
+
+" File navigation
+map <leader>ff :action GotoFile<CR>
+map <leader>fr :action RecentFiles<CR>
+map <leader>fc :action FindInPath<CR>
+map <leader><leader> :action RecentFiles<CR>
+map <leader>fl :action RecentLocations<CR>
+map <leader>fs :action NewScratchFile<CR>
+
+" Close active tab
+nmap <leader>q :action CloseContent<CR>
+
+" Refactoring
+map <leader>rn :action RenameElement<CR>
+map <leader>rm :action ExtractMethod<CR>
+map <leader>rv :action IntroduceVariable<CR>
+map <leader>rs :action ChangeSignature<CR>
+
+" Go to code
+nmap <leader>gd :action GotoDeclaration<CR>
+nmap <leader>gy :action GotoTypeDeclaration<CR>
+nmap <leader>gi :action GotoImplementation<CR>
+nmap <leader>gu :action ShowUsages<CR>
+nmap <leader>gt :action GotoTest<CR>
+nmap <leader>gb :action Back<CR>
+nmap <leader>gf :action Forward<CR>
+
+" Errors
+map <leader>en :action ReSharperGotoNextErrorInSolution<CR>
+map <leader>ep :action ReSharperGotoPrevErrorInSolution<CR>
